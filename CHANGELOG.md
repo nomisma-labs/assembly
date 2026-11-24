@@ -6,6 +6,10 @@ and versions follow [Semantic Versioning](https://semver.org); how to release:
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-11-24
+
+- Support CMake 4.5 native `import std` and retain CMake 4.4 support through cmake_template v0.14.1.
+
 ## [0.6.0] - 2026-11-11
 
 ### Changed
