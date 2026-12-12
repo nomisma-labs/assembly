@@ -5,11 +5,11 @@ Read them in this order, running a suite after reading its node and assembly def
 
 | Suite and source | What to look for |
 |---|---|
-| [`assembly_test.cxx`](../../tests/unit/assembly/assembly_test.cxx) | An assembly definition versus its runtime body; initialization arguments shared with compatible constructors; rejection of argument packs no component accepts; copying node and context state; context available before nodes; services contributed by several mixins; explicit context lookup from nested mixins, including construction; const access |
-| [`custom_traits_test.cxx`](../../tests/unit/custom_traits/custom_traits_test.cxx) | Default and custom traits, multiple trait families, inherited members, and application inside nodes and context mixins |
-| [`relay_test.cxx`](../../tests/unit/relay/relay_test.cxx) | Requests moving forwards and responses backwards; unrelated nodes skipped; explicit consumption and transformation; call nesting; argument identity, ownership and value categories; suppression of events without a final consumer; compile-time checks for supported routes and valid forwarding sources |
-| [`delegate_test.cxx`](../../tests/unit/delegate/delegate_test.cxx) | Concrete overloads versus a named callback interface; owned and borrowed handlers; runtime rebinding; reference results and move-only arguments |
-| [`complex_relay_test.cxx`](../../tests/unit/complex_relay/complex_relay_test.cxx) | A complete order workflow combining events, shared services, configuration, an assembly trait and an external callback interface |
+| [`assembly_test.cxx`][assembly-test] | An assembly definition versus its runtime body; initialization arguments shared with compatible constructors; rejection of argument packs no component accepts; copying node and context state; context available before nodes; services contributed by several mixins; explicit context lookup from nested mixins, including construction; const access |
+| [`custom_traits_test.cxx`][custom-traits-test] | Default and custom traits, multiple trait families, inherited members, and application inside nodes and context mixins |
+| [`relay_test.cxx`][relay-test] | Requests moving forwards and responses backwards; unrelated nodes skipped; explicit consumption and transformation; call nesting; argument identity, ownership and value categories; suppression of events without a final consumer; compile-time checks for supported routes and valid forwarding sources |
+| [`delegate_test.cxx`][delegate-test] | Concrete overloads versus a named callback interface; owned and borrowed handlers; runtime rebinding; reference results and move-only arguments |
+| [`complex_relay_test.cxx`][complex-relay-test] | A complete order workflow combining events, shared services, configuration, an assembly trait and an external callback interface |
 
 Each suite imports `nom.assembly`, so its lessons also check the exported
 API. Standard-library declarations use `import std;`; Catch2 macros stay in headers. From the
@@ -31,13 +31,13 @@ build/dev/tests/unit/relay/assembly_relay --list-tests
 build/dev/tests/unit/complex_relay/assembly_complex_relay -s
 ```
 
-The relay suite covers [event suppression](event_suppression.md) in each direction, including
+The relay suite covers [event suppression][event-suppression] in each direction, including
 handler precedence, forwarding to suppressors, empty assemblies, and rejection of unlisted
 events and invalid forwarding sources.
 
 ## Inspect missing-handler diagnostics
 
-The [`missing_handlers` sandbox](../../apps/sandbox/missing_handlers/main.cpp) starts from this
+The [`missing_handlers` sandbox][missing-handlers-main] starts from this
 bidirectional pipeline:
 
 ```text
@@ -64,7 +64,7 @@ fails only while the handler node is deliberately disabled.
 ## Read an application through five inventories
 
 Apply the five questions from
-[How to understand Assembly/Relay applications](understanding_applications.md): connect the
+[How to understand Assembly/Relay applications][applications]: connect the
 node list to its public services, event handlers, traits, configuration reads, and event origins.
 The `complex_relay` suite provides a worked example: a small paper-order workflow, with no
 external services required.
@@ -116,7 +116,7 @@ so it uses the defaults. `round_lot_assembly::custom_traits` inherits `risk_trai
 Both assemblies compose the same node templates. Only `risk_check` reads this value, requiring
 a positive quantity divisible by the lot size. With the second assembly, quantity `3` is rejected
 while `10` is accepted when cash permits. This is a compile-time trait, independent of runtime
-configuration. The [custom-traits guide](framework.md#applying-custom-traits) explains how
+configuration. The [custom-traits guide][applying-custom-traits] explains how
 unrelated nodes keep their defaults.
 
 ### 4. Which configuration values does each component read?
@@ -178,7 +178,19 @@ and storage mechanics.
 The suites keep framework behavior separate from infrastructure: there are no network calls,
 wall-clock dependencies or filesystem fixtures in the teaching scenarios. Their traces and
 state assertions describe the contract at the call boundary. Build and package integration
-checks are described separately in [build.md](../kit/build.md). Both source and installed-package
+checks are described separately in [build.md][build]. Both source and installed-package
 consumers import the same public module.
 
-See [framework.md](framework.md) for API contracts and ownership rules.
+See [framework.md][framework] for API contracts and ownership rules.
+
+[assembly-test]: ../../tests/unit/assembly/assembly_test.cxx
+[custom-traits-test]: ../../tests/unit/custom_traits/custom_traits_test.cxx
+[relay-test]: ../../tests/unit/relay/relay_test.cxx
+[delegate-test]: ../../tests/unit/delegate/delegate_test.cxx
+[complex-relay-test]: ../../tests/unit/complex_relay/complex_relay_test.cxx
+[event-suppression]: event_suppression.md
+[missing-handlers-main]: ../../apps/sandbox/missing_handlers/main.cpp
+[applications]: understanding_applications.md
+[applying-custom-traits]: framework.md#applying-custom-traits
+[build]: ../kit/build.md
+[framework]: framework.md

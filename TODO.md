@@ -92,6 +92,10 @@ handling that request must remain separate, as described above. Use the same rou
 and re-entry checks when comparing this option with `request_from_start`. Keep it here
 as an alternative regardless of the outcome of an initial compilation experiment.
 
-Relevant code and contract: [relay.cppm](src/assembly/relay.cppm),
-[assembly_impl.cppm](src/assembly/assembly_impl.cppm),
-[event routing](docs/assembly/framework.md#following-an-event).
+Relevant code and contract: [relay.cppm][relay-module],
+[assembly_impl.cppm][assembly-impl-module],
+[event routing][following-an-event].
+
+[relay-module]: src/assembly/relay.cppm
+[assembly-impl-module]: src/assembly/assembly_impl.cppm
+[following-an-event]: docs/assembly/framework.md#following-an-event

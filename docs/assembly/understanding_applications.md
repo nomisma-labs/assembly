@@ -40,5 +40,7 @@ does. However, if you want to dig deeper, you can ask the following five questio
    Identify the node that first creates or introduces each request/response event into the
    assembly, excluding nodes that only forward, delay, observe, or transform existing events.
 
-See the [worked example](tests.md#read-an-application-through-five-inventories) for these five
+See the [worked example][inventories] for these five
 questions applied to a small application.
+
+[inventories]: tests.md#read-an-application-through-five-inventories

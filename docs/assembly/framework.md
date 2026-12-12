@@ -4,7 +4,7 @@ An assembly describes an application as an ordered collection of nodes. Each nod
 responsibility: validate a command, adapt a transport, maintain shared state, or consume a result.
 The assembly definition makes those responsibilities and their communication order visible in one place.
 
-Start with [How to understand Assembly/Relay applications](understanding_applications.md) when
+Start with [How to understand Assembly/Relay applications][applications] when
 reading an application. This guide explains the framework contracts behind that reading method.
 
 Nodes collaborate through events and a shared context. Prefer events when they express the
@@ -16,18 +16,18 @@ The library has three main facilities:
 
 | Facility | Responsibility | Module source |
 |---|---|---|
-| `assembly<Traits, Nodes...>` | Describe nodes and compose their context and storage | [`assembly_impl.cppm`](../../src/assembly/assembly_impl.cppm) |
-| `relay<Assembly>` | Own an assembly and route typed calls through it | [`relay.cppm`](../../src/assembly/relay.cppm) |
-| `delegate` | Connect a producer to callable handlers | [`delegate.cppm`](../../src/assembly/delegate.cppm) |
+| `assembly<Traits, Nodes...>` | Describe nodes and compose their context and storage | [`assembly_impl.cppm`][assembly-impl-module] |
+| `relay<Assembly>` | Own an assembly and route typed calls through it | [`relay.cppm`][relay-module] |
+| `delegate` | Connect a producer to callable handlers | [`delegate.cppm`][delegate-module] |
 
 Supporting definitions include `type_list` for compile-time type lists,
-[`apply_custom_traits_t`](../../src/assembly/custom_traits.cppm) for applying custom traits,
+[`apply_custom_traits_t`][custom-traits-module] for applying custom traits,
 and `event_suppressors` for events without a final consumer. `events_delegate_t` and `delegate_ref`
 provide additional delegate forms.
 
 All public names are in `nom`: for example, `nom::assembly<Traits, Nodes...>` and
 `nom::relay<Assembly>`. Import `nom.assembly`; its
-[primary interface](../../src/assembly/assembly.cppm) re-exports the partitions above.
+[primary interface][assembly-module] re-exports the partitions above.
 The implementation uses Metal **v2.1.4** headers, pinned in `external/metal`, for
 compile-time type lists. The exported alias `nom::type_list<Types...>` lets applications
 declare these lists without including Metal headers. Applications needing Metal algorithms
@@ -141,7 +141,7 @@ nodes or context mixins that select it.
 
 Nodes still receive the assembly itself as `Traits`, so relay routing and context lookup keep
 the same owner type. Selecting a policy adds no runtime storage or dispatch. The
-[lot-size example](tests.md#3-which-assembly-traits-change-behavior-and-who-reads-them) demonstrates
+[lot-size example][traits-tests] demonstrates
 the resulting application behavior.
 
 ## Following an event
@@ -163,7 +163,7 @@ Returning consumes the event. An observer must explicitly forward if later handl
 also see it. A catch-all handler participates in this same search and can intercept many event
 types, so its position matters.
 
-For application-wide events without a final consumer, [event suppression](event_suppression.md)
+For application-wide events without a final consumer, [event suppression][event-suppression]
 supplies terminal request and response handlers through assembly custom traits. Application
 handlers are visited first; unlisted events still require a reachable handler.
 
@@ -249,5 +249,15 @@ constructed `Assembly::body` lacks the relay's service nodes. Establish a stable
 before installing callbacks that
 capture nodes; moving a wired assembly does not retarget existing pointers or references.
 
-Continue with the [executable learning guide](tests.md), which applies this model to a complete
+Continue with the [executable learning guide][tests], which applies this model to a complete
 small application and identifies its services, events, policies, configuration and emitters.
+
+[applications]: understanding_applications.md
+[assembly-impl-module]: ../../src/assembly/assembly_impl.cppm
+[relay-module]: ../../src/assembly/relay.cppm
+[delegate-module]: ../../src/assembly/delegate.cppm
+[custom-traits-module]: ../../src/assembly/custom_traits.cppm
+[assembly-module]: ../../src/assembly/assembly.cppm
+[traits-tests]: tests.md#3-which-assembly-traits-change-behavior-and-who-reads-them
+[event-suppression]: event_suppression.md
+[tests]: tests.md
